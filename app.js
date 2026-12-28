@@ -179,7 +179,7 @@ function paint() {
   $('volname').textContent = 'Lautstärke' + (sel ? ' ' + sel.meta.name : ''); $('vol').disabled = !sel; $('vol').value = sel ? volOf(sel) : 80; showVol();
   document.documentElement.style.setProperty('--c', sel ? sel.c : COLORS[0]);
   $('stop').disabled = !on().length; $('mode' + mode).checked = true;
-  $('adm').hidden = !admin; $('manage').textContent = admin ? 'Verwalten beenden' : 'Verwalten';
+  $('adm').hidden = !admin; $('manage').hidden = !admin && !token && location.hash !== '#verwalten'; $('manage').textContent = admin ? 'Verwalten beenden' : 'Verwalten';
   $('publish').disabled = publishing || !changed(); $('add').disabled = publishing;
   if (admin && !publishing) $('admtext').textContent = changed() ? 'Änderungen sind noch nicht veröffentlicht.' : 'Du verwaltest die Songs.';
   if (editing) $('listen').textContent = on().some(d => d.p === editing) ? 'Anhalten' : 'Anhören';
@@ -324,6 +324,7 @@ $('tip').hidden = standalone || !/iPhone|iPad/.test(navigator.userAgent) || stor
 $('tipok').addEventListener('click', () => { $('tip').hidden = true; store.set('tip', 1); });
 paint(); refresh();
 addEventListener('online', refresh);
+addEventListener('hashchange', paint); // …/#verwalten zeigt dem Besitzer den Knopf „Verwalten“
 document.addEventListener('visibilitychange', () => { if (document.hidden) return; if (on().length && ac && ac.state !== 'running') ac.resume().catch(() => {}); refresh(); });
 try { navigator.storage?.persist?.().catch(() => {}); } catch {}
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
