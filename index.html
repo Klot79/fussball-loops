@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>1. FC Kielen MUSIC</title>
+<meta name="description" content="Songs und Loops des 1. FC Kielen. Einmal öffnen, danach auch ohne Internet abspielen.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.github.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#17151c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="FCK MUSIC">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/180.png">
+<link rel="icon" href="icons/192.png">
+<style>
+@font-face{font-family:Saira;font-weight:500;font-display:swap;src:url(fonts/saira-500.woff2) format("woff2")}
+@font-face{font-family:Saira;font-weight:600;font-display:swap;src:url(fonts/saira-600.woff2) format("woff2")}
+@font-face{font-family:Saira;font-weight:700;font-display:swap;src:url(fonts/saira-700.woff2) format("woff2")}
+:root{color-scheme:dark;--bg:#17151c;--ink:#f6f3fa;--dim:#b3adbe;--c:#ff5a6e}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.3 Saira,"Avenir Next",system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+main{min-height:100%;max-width:980px;margin:auto;padding:12px 16px 16px;display:grid;grid-template-rows:auto auto auto minmax(0,1fr) auto auto;gap:14px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+button,input{font:inherit;color:inherit;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+
+[hidden]{display:none!important}
+.key{border:0;border-radius:12px;min-height:44px;padding:8px 14px;background:#2b2733;box-shadow:inset 0 1px 0 #ffffff30,0 3px 0 #0b0a0e;font-size:15px;font-weight:600;cursor:pointer}
+.key:not(:disabled):active{transform:translateY(2px);box-shadow:0 1px 0 #0b0a0e}
+.key:disabled{color:#7d7788;cursor:default}
+
+/* Kopf */
+#top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
+h1{margin:0;flex:1 0 100%;font-size:24px;line-height:1.1;font-weight:700}
+#mode{display:flex;border:0;margin:0;padding:3px;border-radius:12px;background:#0b0a0e}
+#mode label{position:relative;display:grid;place-items:center;min-height:40px;padding:0 11px;border-radius:9px;font-size:15px;color:var(--dim);cursor:pointer;white-space:nowrap}
+#mode input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+#mode label:has(:checked){background:#f6f3fa;color:#17151c;font-weight:600}
+#mode label:has(:focus-visible){outline:3px solid #fff;outline-offset:2px}
+
+/* Anzeige */
+#screen{background:#0b0a0e;border-radius:18px;padding:12px 16px;box-shadow:inset 0 2px 8px #000,0 1px 0 #ffffff14;min-height:112px;display:grid;align-content:center;gap:8px}
+#screen p{margin:0}
+#screen .intro{font-size:16px;color:var(--dim);max-width:60ch}
+#screen .intro b{display:block;color:var(--ink);font-size:24px;line-height:1.15;margin-bottom:4px}
+.row .name{font-size:clamp(28px,7.5vw,40px);line-height:1.15;font-weight:700;color:var(--c);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .wave{height:clamp(38px,7vh,64px)}
+.two .row{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:12px;align-items:center}
+.two .row .name{font-size:20px}.two .row .wave{height:36px}
+.row.none .name{color:var(--dim);font-weight:500;font-size:16px}
+.wave{position:relative;display:block;color:var(--c)}
+.wave svg{display:block;width:100%;height:100%}
+.wave svg+svg{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--p,0%)) 0 0)}
+.wave svg:first-child{opacity:.36}
+
+/* Pads */
+#pads{display:grid;gap:10px;align-content:start;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(92px,auto)}
+.pad{position:relative;border-radius:16px;padding:10px 4px 2px 12px;display:flex;flex-direction:column;justify-content:space-between;
+  background:color-mix(in srgb,var(--c) 17%,#1d1a23);box-shadow:inset 0 1px 0 color-mix(in srgb,var(--c) 45%,transparent),0 4px 0 #0b0a0e}
+.pad>*{pointer-events:none}
+.pad .hit{position:absolute;inset:0;border:0;border-radius:16px;background:none;padding:0;cursor:pointer;pointer-events:auto}
+.pad b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere;hyphens:auto;margin-right:6px;font-size:16px;line-height:1.15;font-weight:600}
+.pad .foot{display:grid;grid-template-columns:minmax(0,1fr) 40px;align-items:center}
+.pad .wave{height:24px}
+.pad .edit{position:relative;pointer-events:auto;width:44px;height:44px;margin-left:-2px;border:0;background:none;padding:0;display:grid;place-items:center;cursor:pointer;color:color-mix(in srgb,var(--c) 45%,#fff);border-radius:12px}
+.pad:has(.hit:active){transform:translateY(3px);box-shadow:0 1px 0 #0b0a0e}
+.pad.on{background:var(--c);color:#120f16;box-shadow:inset 0 1px 0 #ffffff90,0 0 30px color-mix(in srgb,var(--c) 60%,transparent)}
+.pad.on .wave,.pad.on .edit{color:#120f16}
+.pad.empty{background:none;box-shadow:none;border:2px dashed color-mix(in srgb,var(--c) 50%,transparent);padding:8px;align-items:center;justify-content:center;gap:2px;color:color-mix(in srgb,var(--c) 55%,#fff);font-size:14px;text-align:center}
+.pad.empty svg{width:26px;height:26px}
+.pad.busy{opacity:.55}
+
+/* Regler */
+#ctl{position:sticky;bottom:0;background:var(--bg);padding:4px 0 12px;margin-bottom:-12px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:center}
+.lab{display:flex;justify-content:space-between;gap:16px;font-size:15px}
+.lab span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lab output{font-variant-numeric:tabular-nums;white-space:nowrap}
+#stop{width:72px;height:60px;display:grid;place-items:center;font-size:13px;padding:8px}
+#stop i{width:18px;height:18px;border-radius:3px;background:currentColor}
+#mixbox{grid-column:1/-1}
+#mixbox span:last-child{text-align:right}
+input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:44px;margin:0;background:none;cursor:pointer;touch-action:pan-y;--track:linear-gradient(90deg,var(--c) var(--v),#37323f var(--v))}
+#mix{--track:linear-gradient(90deg,var(--ca),#37323f 50%,var(--cb))}
+input[type=range]:disabled{opacity:.4;cursor:default}
+::-webkit-slider-runnable-track{height:12px;border-radius:6px;background:var(--track)}
+::-moz-range-track{height:12px;border-radius:6px;background:var(--track)}
+::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-9px;border-radius:50%;background:#fff;box-shadow:0 2px 6px #000a}
+::-moz-range-thumb{width:30px;height:30px;border:0;border-radius:50%;background:#fff;box-shadow:0 2px 6px #000a}
+#msg:empty{display:none}#msg{grid-column:1/-1;margin:0;font-size:15px;color:#ffb8c0}
+#file{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+
+/* Bearbeiten */
+dialog{border:0;border-radius:20px;background:#26222e;color:var(--ink);padding:20px;width:min(420px,calc(100vw - 32px));margin:max(24px,12vh) auto auto}
+dialog::backdrop{background:#0b0a0ecc}
+dialog form{display:grid;gap:14px}
+dialog h2{margin:0;font-size:22px;line-height:1.1}
+dialog label{display:grid;gap:6px;font-size:15px;color:var(--dim)}
+#newname{width:100%;height:50px;border:2px solid #57505f;border-radius:12px;background:#0b0a0e;color:var(--ink);font-size:18px;padding:0 14px;user-select:text;-webkit-user-select:text}
+#newname:focus{outline:0;border-color:var(--c)}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.play{justify-self:start}
+.note{margin:0;font-size:15px;color:var(--dim)}
+dialog{max-height:calc(100dvh - 48px);overflow:auto}
+dialog h2:focus{outline:0}
+#sheet .vol{display:flex;justify-content:space-between;color:var(--dim);font-size:15px}
+#evol{margin-top:-8px}
+.stack{display:grid;gap:14px}
+.main{background:var(--c);color:#120f16}.del{color:#ffb8c0}
+#mode{margin-right:auto}
+@media(max-width:379px){#mode label{padding:0 8px}.key{padding:8px 10px}}
+@media(min-width:640px){main{padding:20px 24px 24px;gap:18px}h1{font-size:28px;flex:1 0 0}#mode{margin:0}
+  #pads{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(116px,auto);gap:14px}
+  .pad:not(.empty){padding:14px 6px 4px 16px}.pad b{font-size:19px}.pad .wave{height:32px}}
+/* Hinweise, Verwaltung, QR */
+main{align-content:start}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;background:#2b2733;border-radius:14px;padding:8px 8px 8px 14px;font-size:15px}
+.bar span{flex:1 1 160px}
+#foot{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;font-size:15px;color:var(--dim)}
+#foot span{flex:1 1 180px}
+.link{border:0;background:none;min-height:44px;padding:0 4px;text-decoration:underline;text-underline-offset:3px;color:var(--dim);cursor:pointer}
+.stack a{color:#7fe6f2}
+.stack ol{margin:0;padding-left:22px;display:grid;gap:6px;font-size:15px;color:var(--dim)}
+.field{width:100%;height:50px;border:2px solid #57505f;border-radius:12px;background:#0b0a0e;font-size:16px;padding:0 14px}
+#qr{background:#fff;border-radius:16px;padding:14px;justify-self:center;width:min(270px,100%)}
+#qr svg{display:block;width:100%;height:auto}
+#url{overflow-wrap:anywhere;text-align:center;user-select:text;-webkit-user-select:text}
+.wait{opacity:.5}
+.main:disabled{background:#3a3543;color:#a39cae}
+.pad .foot:not(:has(.edit)){grid-template-columns:minmax(0,1fr);padding:0 8px 8px 0}
+</style>
+</head>
+<body>
+<main>
+  <header id="top">
+    <h1>1. FC Kielen MUSIC</h1>
+    <fieldset id="mode" aria-label="Wie viele Songs gleichzeitig">
+      <label><input type="radio" name="mode" id="mode1" value="1" checked>1 Loop</label>
+      <label><input type="radio" name="mode" id="mode2" value="2">2 Loops</label>
+    </fieldset>
+    <button type="button" class="key" id="share">QR-Code</button>
+  </header>
+  <div class="bar" id="tip" hidden><span>Als App sichern: in Safari auf „Teilen“, dann „Zum Home-Bildschirm“.</span><button type="button" class="key" id="tipok">OK</button></div>
+  <div class="bar" id="adm" hidden><span id="admtext" role="status"></span><button type="button" class="key" id="add">+ Song</button><button type="button" class="key main" id="publish">Veröffentlichen</button></div>
+  <section id="screen" aria-label="Anzeige"></section>
+  <section id="pads" aria-label="Songs"></section>
+  <div id="foot"><span id="sync" role="status"></span><button type="button" class="link" id="manage">Verwalten</button></div>
+  <section id="ctl" aria-label="Regler">
+    <div id="mixbox" hidden>
+      <label class="lab" for="mix"><span id="na"></span><span id="nb"></span></label>
+      <input id="mix" type="range" min="0" max="100" autocomplete="off" aria-label="Mischung zwischen den beiden Songs">
+    </div>
+    <div>
+      <label class="lab" for="vol"><span id="volname">Lautstärke</span><output id="volout" for="vol"></output></label>
+      <input id="vol" type="range" min="0" max="100" autocomplete="off">
+    </div>
+    <button id="stop" class="key" type="button" disabled><i></i>Stopp</button>
+    <p id="msg" role="alert"></p>
+  </section>
+  <input id="file" type="file" multiple tabindex="-1" aria-hidden="true" accept="audio/*,.mp3,.m4a,.aac,.wav,.aif,.aiff,.caf,.flac">
+</main>
+<dialog id="sheet" aria-labelledby="sheet-t">
+  <form id="form" method="dialog">
+    <h2 id="sheet-t" tabindex="-1" autofocus>Song einstellen</h2>
+    <label for="newname">Name<input id="newname" type="text" maxlength="40" autocomplete="off" enterkeyhint="done"></label>
+    <label class="vol" for="evol"><span>Lautstärke für alle</span><output id="evolout" for="evol"></output></label>
+    <input id="evol" type="range" min="0" max="100" autocomplete="off">
+    <button type="button" class="key play" id="listen">Anhören</button>
+    <div class="pair"><button type="button" class="key" id="cancel">Abbrechen</button><button type="submit" class="key main">Sichern</button></div>
+    <div class="pair"><button type="button" class="key" id="swap">Andere Datei</button><button type="button" class="key del" id="del">Entfernen</button></div>
+  </form>
+</dialog>
+<dialog id="give" aria-labelledby="give-t">
+  <div class="stack">
+    <h2 id="give-t" tabindex="-1" autofocus>App weitergeben</h2>
+    <p class="note">Mit der iPhone-Kamera scannen. Die App öffnet sich und lädt alle Songs automatisch.</p>
+    <div id="qr"></div>
+    <p class="note" id="url"></p>
+    <button type="button" class="key main" id="send">Link senden</button>
+    <button type="button" class="key" data-close>Fertig</button>
+  </div>
+</dialog>
+<dialog id="login" aria-labelledby="login-t">
+  <form class="stack" id="loginform" method="dialog">
+    <h2 id="login-t" tabindex="-1" autofocus>Verwalten</h2>
+    <p class="note">Nur für den Besitzer. Du brauchst einmalig einen GitHub-Schlüssel für diese App.</p>
+    <ol>
+      <li><a id="mk" target="_blank" rel="noopener">Schlüssel bei GitHub erstellen</a></li>
+      <li>Bei „Repository access“ „Only select repositories“ und dort <b id="rname"></b> wählen</li>
+      <li>Bei „Permissions“ muss „Contents“ auf „Read and write“ stehen</li>
+      <li>Schlüssel erzeugen, kopieren und hier einsetzen</li>
+    </ol>
+    <input class="field" id="token" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="GitHub-Schlüssel" placeholder="github_pat_…">
+    <p class="note" id="loginerr" role="alert"></p>
+    <div class="pair"><button type="button" class="key" data-close>Abbrechen</button><button type="submit" class="key main" id="go">Anmelden</button></div>
+  </form>
+</dialog>
+<script src="qrcode.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
