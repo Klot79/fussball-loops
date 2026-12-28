@@ -1,4 +1,4 @@
-# 1. FC Kielen MUSIC
+# Fussball-Loops
 
 Song- und Loop-Player fürs iPhone, läuft über GitHub Pages. Beim ersten Öffnen lädt die App alle Songs aufs Gerät, danach spielt sie auch ohne Internet.
 

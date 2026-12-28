@@ -204,7 +204,7 @@ $('share').addEventListener('click', () => {
   $('send').textContent = navigator.share ? 'Link senden' : 'Link kopieren'; $('give').showModal();
 });
 $('send').addEventListener('click', async () => {
-  try { if (navigator.share) await navigator.share({ title: '1. FC Kielen MUSIC', url: HOME }); else { await navigator.clipboard.writeText(HOME); $('send').textContent = 'Kopiert'; } } catch {}
+  try { if (navigator.share) await navigator.share({ title: 'Fussball-Loops', url: HOME }); else { await navigator.clipboard.writeText(HOME); $('send').textContent = 'Kopiert'; } } catch {}
 });
 document.addEventListener('click', e => { if (e.target.matches('dialog')) e.target.close(); if (e.target.matches('[data-close]')) e.target.closest('dialog').close(); });
 
@@ -235,7 +235,7 @@ $('manage').addEventListener('click', async () => {
   if (token) { $('manage').disabled = true; try { await enter(token); return; } catch (e) { if (![401, 403, 404].includes(e.status)) { say(e.message); return; } $('loginerr').textContent = e.message; } finally { $('manage').disabled = false; } }
   else $('loginerr').textContent = '';
   $('rname').textContent = REPO; $('token').value = '';
-  $('mk').href = 'https://github.com/settings/personal-access-tokens/new?' + new URLSearchParams({ name: 'FC Kielen MUSIC', description: 'Songs in der App verwalten', target_name: OWNER, expires_in: '365', contents: 'write' });
+  $('mk').href = 'https://github.com/settings/personal-access-tokens/new?' + new URLSearchParams({ name: 'Fussball-Loops', description: 'Songs in der App verwalten', target_name: OWNER, expires_in: '365', contents: 'write' });
   $('login').showModal();
 });
 $('loginform').addEventListener('submit', async e => {
